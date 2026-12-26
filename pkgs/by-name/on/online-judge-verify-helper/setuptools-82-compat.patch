@@ -1,0 +1,42 @@
+diff --git a/onlinejudge_verify/documentation/build.py b/onlinejudge_verify/documentation/build.py
+--- a/onlinejudge_verify/documentation/build.py
++++ b/onlinejudge_verify/documentation/build.py
+@@ -7,7 +7,7 @@
+ from logging import getLogger
+ from typing import *
+ 
+-import pkg_resources
++import importlib.resources
+ import yaml
+ 
+ import onlinejudge_verify.documentation.front_matter
+@@ -197,7 +197,7 @@
+ 
+     # load files in onlinejudge_verify_resources/
+     for path in _COPIED_STATIC_FILE_PATHS:
+-        files[site_render_config.destination_dir / pathlib.Path(path)] = pkg_resources.resource_string(_RESOURCE_PACKAGE, path)
++        files[site_render_config.destination_dir / pathlib.Path(path)] = importlib.resources.files(_RESOURCE_PACKAGE).joinpath(path).read_bytes()
+ 
+     # overwrite with docs/static
+     for src in site_render_config.static_dir.glob('**/*'):
+diff --git a/onlinejudge_verify/documentation/main.py b/onlinejudge_verify/documentation/main.py
+--- a/onlinejudge_verify/documentation/main.py
++++ b/onlinejudge_verify/documentation/main.py
+@@ -3,7 +3,7 @@
+ from logging import getLogger
+ from typing import *
+ 
+-import pkg_resources
++import importlib.resources
+ import yaml
+ 
+ import onlinejudge_verify.documentation.build as build
+@@ -31,7 +31,7 @@
+ 
+ def load_render_config(*, basedir: pathlib.Path) -> SiteRenderConfig:
+     # load default _config.yml
+-    default_config_yml = yaml.safe_load(pkg_resources.resource_string(_RESOURCE_PACKAGE, _CONFIG_YML_PATH))
++    default_config_yml = yaml.safe_load(importlib.resources.files(_RESOURCE_PACKAGE).joinpath(_CONFIG_YML_PATH).read_bytes())
+     assert default_config_yml is not None
+     config_yml = default_config_yml
+ 

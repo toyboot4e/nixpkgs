@@ -1,0 +1,12 @@
+diff --git a/onlinejudge_verify/languages/cplusplus.py b/onlinejudge_verify/languages/cplusplus.py
+--- a/onlinejudge_verify/languages/cplusplus.py
++++ b/onlinejudge_verify/languages/cplusplus.py
+@@ -55,7 +55,7 @@
+         raise
+     logger.debug('dependencies of %s: %s', str(path), repr(data))
+     makefile_rule = shlex.split(data.decode().strip().replace('\\\n', '').replace('\\\r\n', ''), posix=not is_windows)
+-    return [pathlib.Path(path).resolve() for path in makefile_rule[1:]]
++    return [pathlib.Path(path).resolve() for path in makefile_rule[1:] if pathlib.Path(path).name != 'SDKSettings.json']
+ 
+ 
+ @functools.lru_cache(maxsize=None)

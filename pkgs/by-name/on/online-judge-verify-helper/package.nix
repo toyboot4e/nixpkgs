@@ -16,16 +16,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-sBR9/rf8vpDRbRD8HO2VNmxVckXPmPjUih7ogLRFaW8=";
   };
 
+  patches = [
+    ./setuptools-82-compat.patch
+    ./ignore-clang-sdksettings-dependency.patch
+  ];
+
   build-system = with python3Packages; [
     setuptools
   ];
+
+  pythonRemoveDeps = [ "setuptools" ];
 
   dependencies = with python3Packages; [
     colorlog
     importlab
     online-judge-tools
     pyyaml
-    setuptools
     toml
   ];
 
@@ -46,6 +52,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "onlinejudge"
     "onlinejudge_bundle"
     "onlinejudge_verify"
+    "onlinejudge_verify.main"
     "onlinejudge_verify_resources"
   ];
 
